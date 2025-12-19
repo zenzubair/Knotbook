@@ -1,0 +1,121 @@
+      <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+        <!--begin::Sidebar Brand-->
+        <div class="sidebar-brand">
+          <!--begin::Brand Link-->
+          <a href="{{ url_for('admin.dashboard')}}" class="brand-link">
+            <!--begin::Brand Image-->
+            <img src="{{ url_for('static' , filename = 'front_end/img/logo.png' )}}" alt="KnootBook" class="brand-image opacity-75 shadow" />
+            <!--end::Brand Image-->
+            <!--begin::Brand Text-->
+
+            <!--end::Brand Text-->
+          </a>
+          <!--end::Brand Link-->
+        </div>
+        <!--end::Sidebar Brand-->
+        <!--begin::Sidebar Wrapper-->
+        <div class="sidebar-wrapper">
+          <nav class="mt-2">
+            <!--begin::Sidebar Menu-->
+            <ul
+              class="nav sidebar-menu flex-column"
+              data-lte-toggle="treeview"
+              role="navigation"
+              aria-label="Main navigation"
+              data-accordion="false"
+              id="navigation"
+            >
+              <li class="nav-item">
+                <a href="{{ url_for('admin.dashboard')}}" class="nav-link {% if request.endpoint == 'admin.dashboard' %} active {% endif %}">
+                  <i class="nav-icon bi bi-house"></i>
+                  <p>
+                    Dashboard
+                  </p>
+                </a>
+              </li>
+
+              <li class="nav-item {% if request.endpoint == 'events.all_events' or request.endpoint == 'events.add_event' %} menu-open {% endif %}">
+                <a href="#" class="nav-link {% if request.endpoint == 'events.all_events' or request.endpoint == 'events.add_event' %} active {% endif %}">
+                  <i class="nav-icon bi bi-clipboard-fill"></i>
+                  <p>
+                    Events
+                    <i class="nav-arrow bi bi-chevron-right"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="{{ url_for('events.all_events')}}" class="nav-link {% if request.endpoint == 'events.all_events' %} active {% endif %}">
+                      <i class="nav-icon bi bi-star-half"></i>
+                      <p>All Events</p>
+                    </a>
+                  </li>
+                  <li class="nav-item ">
+                    <a href="{{ url_for('events.add_event')}}" class="nav-link {% if request.endpoint == 'events.add_event' %} active {% endif %}">
+                      <i class="nav-icon bi bi-plus"></i>
+                      <p>Add Events</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-item {% if request.endpoint == 'categories.all_category' or request.endpoint == 'categories.add_category' %} menu-open {% endif %}">
+                <a href="#" class="nav-link {% if request.endpoint == 'categories.all_category' or request.endpoint == 'categories.add_category' %} active {% endif %}">
+                  <i class="nav-icon bi bi-ui-checks-grid"></i>
+                  <p>
+                    Category
+                    <i class="nav-arrow bi bi-chevron-right"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="{{ url_for('categories.all_category')}}" class="nav-link {% if request.endpoint == 'categories.all_category' %} active {% endif %}">
+                      <i class="nav-icon bi bi-ui-checks-grid"></i>
+                      <p>All Categories</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="{{ url_for('categories.add_category')}}" class="nav-link {% if request.endpoint == 'categories.add_category' %} active {% endif %}">
+                      <i class="nav-icon bi bi-plus"></i>
+                      <p>Add Category</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item {% if request.endpoint == 'users.all_users' %} menu-open {% endif %}">
+                <a href="#" class="nav-link {% if request.endpoint == 'users.all_users' %} active {% endif %}">
+                  <i class="nav-icon bi bi-person"></i>
+                  <p>
+                    Users
+                    <i class="nav-arrow bi bi-chevron-right"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="{{ url_for('users.all_users')}}" class="nav-link {% if request.endpoint == 'users.all_users' %} active {% endif %}">
+                      <i class="nav-icon bi bi-person-circle"></i>
+                      <p>All Users</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <a href="{{ url_for('bookings.all_bookings')}}" class="nav-link {% if request.endpoint == 'bookings.all_bookings' %} active {% endif %}">
+                  <i class="nav-icon bi bi-tree-fill"></i>
+                  <p>All Bookings</p>
+                </a>
+              </li>
+
+            
+              <li class="nav-item ">
+                <a href="{{ url_for('messages.all_messages')}}" class="nav-link {% if request.endpoint == 'messages.all_messages' %} active {% endif %}">
+                  <i class="nav-icon bi bi-envelope-open"></i>
+                  <p>All Messeges</p>
+                </a>
+              </li>
+
+            </ul>
+            <!--end::Sidebar Menu-->
+          </nav>
+        </div>
+        <!--end::Sidebar Wrapper-->
+      </aside>

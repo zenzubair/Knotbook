@@ -1,0 +1,96 @@
+{% extends 'admin/base.html' %}
+{% block content %}
+
+<div class="app-content mt-3">
+    <div class="container-fluid">
+        <div class="row justify-content-center">
+            <div class="col-md-12 col-sm-12 col-lg-6">
+                <!-- Flash Messages -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                <div class="row justify-content-center">
+                    <div class="col-lg-6">
+                        {% for category, message in messages %}
+                        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+                {% endwith %}
+                <div class="card card-success card-outline mb-4">
+                    <form action="{{ url_for('messages.update_message') }}" method="POST" enctype="multipart/form-data">
+                        <div class="card-header">
+                            <div class="card-title">Update Message</div>
+                        </div>
+                        
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <!-- Event id -->
+                                <div class="col-md-6">
+                                    <label for="message_id" class="form-label">Message ID</label>
+                                    <input type="text" class="form-control" id="message_id" name="message_id"
+                                        value="{{ message.message_id }}" required readonly />
+                                </div>
+                                <!-- Event Name -->
+                                <div class="col-md-6">
+                                    <label for="suername" class="form-label">User Name</label>
+                                    <input type="text" class="form-control" id="username" name="username"
+                                        value="{{ message.username }}" required />
+                                </div>
+
+                                <!-- Event status -->
+                                <div class="col-md-6">
+                                    <label for="status" class="form-label">Status</label>
+                                    <select id="status" name="status" class="select2 form-select" required>
+                                        <option value="">Select</option>
+                                        <option value="Solved" {% if message and message['status']=="Solved"
+                                            %} selected {% endif %}>Solved
+                                        </option>
+                                        <option value="Unread" {% if message and
+                                            message['status']=="Unread" %} selected {% endif %}>Unread
+                                        </option>
+                                    </select>
+                                </div>
+                                <!-- Event Date -->
+                                <div class="col-md-6">
+                                    <label for="date" class="form-label">Message Date</label>
+                                    <input type="date" class="form-control bg-info text-dark" id="created_at" name="created_at"
+                                        value="{{ message.created_at.strftime('%Y-%m-%d') if message.created_at else '' }}"
+                                        required />
+                                </div>
+
+                                <!-- Venue -->
+                                <div class="col-md-12">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="text" class="form-control" id="email" name="email" value="{{ message.email }}" required />
+                                </div>
+
+                                <!-- Total Seats -->
+                                <div class="col-md-6">
+                                    <label for="subject" class="form-label">Subject</label>
+                                    <input type="text" class="form-control" id="subject" name="subject" value="{{ message.subject }}" required/>
+                                </div>
+
+                                <!-- Available seats Seats -->
+                                <div class="col-md-6">
+                                    <label for="available_seats" class="form-label">Message</label>
+                                    <textarea class="form-control" id="message" name="message" rows="3"
+                                        placeholder="Enter your message..." required>{{ message.message }}</textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-footer text-end">
+                            <button type="submit" class="btn btn-primary">Update Message</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

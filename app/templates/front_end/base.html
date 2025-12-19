@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+  {% include "front_end/header/header.html" %}
+  <body>
+    {% include "front_end/menu/menu.html" %}
+    
+    <main class="main" style="margin-top: 76px;">
+      {% block content %}{% endblock %}
+    </main>
+
+    {% include 'front_end/footer/footer.html' %}
+  </body>
+</html>

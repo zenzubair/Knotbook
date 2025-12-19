@@ -1,0 +1,216 @@
+{% extends 'admin/base.html' %}
+{% block content %}
+<!--begin::App Content Header-->
+<div class="app-content-header">
+  <!--begin::Container-->
+  <div class="container-fluid">
+    <!--begin::Row-->
+    <div class="row">
+      <div class="col-sm-6">
+        <h3 class="mb-0">Dashboard </h3>
+      </div>
+    </div>
+    <!--end::Row-->
+  </div>
+  <!-- Flash Messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+      {% for category, message in messages %}
+      <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+  {% endwith %}
+  <!--end::Container-->
+</div>
+<div class="app-content">
+  <!--begin::Container-->
+  <div class="container-fluid">
+    <!-- Info boxes -->
+    <div class="row">
+      <div class="col-12 col-sm-6 col-md-3">
+        <div class="info-box">
+          <span class="info-box-icon text-bg-primary shadow-sm">
+            <i class="bi bi-tree-fill"></i>
+          </span>
+          <div class="info-box-content">
+            <span class="info-box-text">All Bookings</span>
+            <span class="info-box-number">
+              {{ bookings_count }}
+           
+            </span>
+          </div>
+          <!-- /.info-box-content -->
+        </div>
+        <!-- /.info-box -->
+      </div>
+      <!-- /.col -->
+      <div class="col-12 col-sm-6 col-md-3">
+        <div class="info-box">
+          <span class="info-box-icon text-bg-info shadow-sm">
+            <i class=" bi bi-clipboard-fill"></i>
+          </span>
+          <div class="info-box-content">
+            <span class="info-box-text">All Events </span>
+            <span class="info-box-number">{{ events_count }}</span>
+          </div>
+          <!-- /.info-box-content -->
+        </div>
+        <!-- /.info-box -->
+      </div>
+      <!-- /.col -->
+      <!-- fix for small devices only -->
+      <!-- <div class="clearfix hidden-md-up"></div> -->
+      <div class="col-12 col-sm-6 col-md-3">
+        <div class="info-box">
+          <span class="info-box-icon text-bg-success shadow-sm">
+            <i class=" bi bi-person"></i>
+          </span>
+          <div class="info-box-content">
+            <span class="info-box-text">All Users</span>
+            <span class="info-box-number">{{ users_count }}</span>
+          </div>
+          <!-- /.info-box-content -->
+        </div>
+        <!-- /.info-box -->
+      </div>
+      <!-- /.col -->
+      <div class="col-12 col-sm-6 col-md-3">
+        <div class="info-box">
+          <span class="info-box-icon text-bg-warning shadow-sm">
+            <i class="bi bi-envelope-open"></i>
+          </span>
+          <div class="info-box-content">
+            <span class="info-box-text">Messeges</span>
+            <span class="info-box-number">{{ messages_count }}</span>
+          </div>
+          <!-- /.info-box-content -->
+        </div>
+        <!-- /.info-box -->
+      </div>
+      <!-- /.col -->
+    </div>
+    <!-- /.row -->
+    <!--begin::Row-->
+
+    <!--end::Row-->
+    <!--begin::Row-->
+    <div class="row">
+      <!-- Start col -->
+      <div class="col-md-8">
+        <!--begin::Row-->
+        <div class="row g-4 mb-4">
+          <div class="col-md-6">
+            <!-- DIRECT CHAT -->
+
+            <!-- /.direct-chat -->
+          </div>
+          <!-- /.col -->
+          <div class="col-md-12">
+            <!-- USERS LIST -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Latest Members</h3>
+                <div class="card-tools">
+
+                  <button type="button" class="btn btn-tool" data-lte-toggle="card-collapse">
+                    <i data-lte-icon="expand" class="bi bi-plus-lg"></i>
+                    <i data-lte-icon="collapse" class="bi bi-dash-lg"></i>
+                  </button>
+                  <button type="button" class="btn btn-tool" data-lte-toggle="card-remove">
+                    <i class="bi bi-x-lg"></i>
+                  </button>
+                </div>
+              </div>
+              <!-- /.card-header -->
+              <div class="card-body p-0">
+                <div class="row text-center m-1">
+                  {% for user in all_user_details %}
+
+                  <div class="col-3 p-2">
+                    <img class="img-fluid rounded-circle" style="height: 120px; width: 120px;"
+                      src="{{ user.user_img_url }}" alt="User Image" />
+                    <a class="btn fw-bold fs-7 text-secondary text-truncate w-100 p-0" href="#">
+                      {{ user.username }}
+                    </a>
+                    <div class="fs-8">{{ user.created_at }}</div>
+                  </div>
+                  {% endfor %}
+
+                </div>
+                <!-- /.users-list -->
+              </div>
+              <!-- /.card-body -->
+              <div class="card-footer text-center">
+                <a href="{{ url_for('users.all_users') }}"
+                  class="link-primary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">View All
+                  Users</a>
+              </div>
+              <!-- /.card-footer -->
+            </div>
+            <!-- /.card -->
+          </div>
+          <!-- /.col -->
+        </div>
+        <!--end::Row-->
+
+        <!-- /.card-header -->
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table m-0">
+              <thead>
+                <tr>
+                  <th>Booking ID</th>
+                  <th>Event Name</th>
+                  <th>Status</th>
+                  <th>created_at</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for booking in all_bookings %}
+                <tr>
+                  <td>
+                    <a href="#"
+                      class="link-primary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">{{
+                      booking.booking_id }}</a>
+                  </td>
+                  <td>{{ booking.event_name }}</td>
+                  <td><span
+                      class="badge text-bg-{% if booking.booking_status == 'Booked' %}success{% else %}danger{% endif %}">
+                      {{ booking.booking_status }}
+                    </span></td>
+                  <td>
+                    <div id="table-sparkline-1"> {{ booking.booking_date }}</div>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          <!-- /.table-responsive -->
+        </div>
+        <!-- /.card-body -->
+        <div class="card-footer clearfix">
+          <a href="{{ url_for('bookings.all_bookings')}}" class="btn btn-sm btn-primary float-start">
+            View All Bookings
+          </a>
+
+        </div>
+        <!-- /.card-footer -->
+      </div>
+      <!-- /.card -->
+    </div>
+
+  </div>
+  <!--end::Row-->
+</div>
+<!--end::Container-->
+</div>
+<!--end::App Content-->
+{% endblock %}

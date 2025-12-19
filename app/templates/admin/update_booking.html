@@ -1,0 +1,183 @@
+{% extends 'admin/base.html' %}
+{% block content %}
+
+<div class="app-content mt-3">
+    <div class="container-fluid">
+        <div class="row justify-content-center">
+            <div class="col-md-12 col-sm-12 col-lg-6">
+                <!-- Flash Messages -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                <div class="row justify-content-center">
+                    <div class="col-lg-6">
+                        {% for category, message in messages %}
+                        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+                {% endwith %}
+                <form action="{{ url_for('bookings.update_booking') }}" method="post" enctype="multipart/form-data">
+                    <div class="card card-success card-outline mb-4">
+
+                        <div class="card-header">
+                            <div class="card-title">Update Booking</div>
+                        </div>
+                        {% if booking.img_url %}
+                        <div class="mt-2 text-center">
+                            <img src="{{ booking.img_url }}" alt="Current Image" class="img-thumbnail"
+                                style="max-height: 120px;">
+                            <p class="text-muted small mb-0">Current image</p>
+                        </div>
+                        {% endif %}
+
+                        <div class="card-body">
+                            <div class="row g-3">
+
+                                <!-- Booking ID -->
+                                <div class="col-md-6">
+                                    <label for="booking_id" class="form-label">Booking ID</label>
+                                    <input type="text" class="form-control" id="booking_id" name="booking_id"
+                                        value="{{ booking.booking_id }}" readonly required />
+                                </div>
+
+                                <!-- User ID -->
+                                <div class="col-md-6">
+                                    <label for="user_id" class="form-label">User ID</label>
+                                    <input type="text" class="form-control" id="user_id" name="user_id"
+                                        value="{{ booking.user_id }}" readonly required />
+                                </div>
+
+                                <!-- User Name -->
+                                <div class="col-md-6">
+                                    <label for="username" class="form-label">User Name</label>
+                                    <input type="text" class="form-control" id="username" name="username"
+                                        value="{{ booking.username }}" readonly required />
+                                </div>
+
+                                <!-- User Email -->
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">User Email</label>
+                                    <input type="email" class="form-control" id="email" name="email"
+                                        value="{{ booking.email }}" readonly required />
+                                </div>
+
+                                <!-- Event ID -->
+                                <div class="col-md-6">
+                                    <label for="event_id" class="form-label">Event ID</label>
+                                    <input type="text" class="form-control" id="event_id" name="event_id"
+                                        value="{{ booking.event_id }}" readonly required />
+                                </div>
+
+                                <!-- Booking Status -->
+                                <div class="col-md-6">
+                                     <div for="text" class="invalid-feedback text-success">you can update Staus</div>
+                                    <label for="status" class="form-label">Booking Status</label>
+                                    <select class="form-select" id="status" name="status" required>
+                                        <option value="">Select</option>
+                                        <option value="Booked" {% if booking and
+                                            booking.booking_status=="Booked" %} selected {% endif %}>Booked</option>
+                                        <option value="Cancelled" {% if booking and
+                                            booking.booking_status=="Cancelled" %} selected {% endif %}>Cancelled</option>
+                                    </select>
+                                </div>
+
+                                <!-- Event Name -->
+                                <div class="col-md-6">
+                                    <label for="event_name" class="form-label">Event Name</label>
+                                    <input type="text" class="form-control" id="event_name" name="event_name"
+                                        value="{{ booking.event_name }}" readonly />
+                                </div>
+
+                                <!-- Event Description -->
+                                <div class="col-md-6">
+                                    <label for="description" class="form-label">Event Description</label>
+                                    <input type="text" class="form-control" id="description" name="description"
+                                        value="{{ booking.description }}" readonly />
+                                </div>
+
+                                <!-- categoery -->
+                                <div class="col-md-6">
+                                    <label for="category_name" class="form-label">Categoery</label>
+                                    <input type="text" class="form-control" id="category_name" name="category_name"
+                                        value="{{ booking.category_name }}" readonly />
+                                </div>
+
+                                <!-- Event addredess Venue -->
+                                <div class="col-md-6">
+                                    <label for="venue" class="form-label">Venue</label>
+                                    <input type="text" class="form-control" id="venue" name="venue"
+                                        value="{{ booking.venue }}" readonly />
+                                </div>
+
+                                <!-- Quantity -->
+                                <div class="col-md-6">
+                                    
+                                    <div for="text" class="invalid-feedback text-success">you can update quantity</div>
+                                    <label for="quantity" class="form-label">Quantity</label>
+                                    <input type="text" class="form-control" id="quantity" name="quantity"
+                                        value="{{ booking.quantity }}" required />
+                                </div>
+
+                                <!-- Price -->
+                                <div class="col-md-6">
+                                    <label for="price" class="form-label">Price</label>
+                                    <input type="text" class="form-control" id="price" name="price"
+                                        value="{{ booking.price }}" required />
+                                </div>
+
+                                <!-- User Status -->
+                                <div class="col-md-6">
+                                    <label for="user_status" class="form-label">User Status</label>
+                                    <div class="input-group mb-3">
+                                        <input type="text" class="form-control" id="user_status" name="user_status"
+                                            value="{{ booking.user_status }}" disabled />
+                                    </div>
+                                </div>
+
+                                <!-- Event Status -->
+                                <div class="col-md-6">
+                                    <label for="event_status" class="form-label">Event Status</label>
+                                    <div class="input-group mb-3">
+                                        <input type="text" class="form-control" id="event_status" name="event_status"
+                                            value="{{ booking.event_status }}" disabled />
+                                    </div>
+                                </div>
+
+                                <!-- Payment Status -->
+                                <div class="col-md-6">
+                                    <label for="payment_status" class="form-label">Payment Status</label>
+                                    <div class="input-group mb-3">
+                                        <input type="text" class="form-control" id="payment_status"
+                                            name="payment_status" value="{{ booking.payment_status }}" disabled />
+                                    </div>
+                                </div>
+
+                                <!-- Date Created -->
+                                <div class="col-md-6">
+                                    <label for="created_at" class="form-label">Booking Time</label>
+                                    <div class="input-group mb-3">
+                                        <input type="text" class="form-control" id="created_at" name="created_at"
+                                            value="{{ booking.booking_date }}" disabled />
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="card-footer text-end">
+                            <input type="hidden" class="form-control" id="booking_id" name="booking_id"
+                                value="{{ booking.booking_id }}" />
+                            <button type="submit" class="btn btn-primary">Update booking </button>
+                        </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+{% endblock %}

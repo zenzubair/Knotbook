@@ -1,0 +1,77 @@
+{% extends "/front_end/base.html" %}
+
+{% block content %}
+
+<!-- <div class="section-header">
+    <br>
+    <h2>Recommended Hotels</h2>
+    <p>Here are some recommended hotels near the event venue</p>
+</div> -->
+
+<br>
+<br>
+<div class="container">
+  <!-- Flash Messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+      {% for category, message in messages %}
+      <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+  {% endwith %}
+  <!-- Section Title -->
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Bokking Details</h2>
+
+  </div><!-- End Section Title -->
+
+
+  <div class="row gy-4 mt-1">
+    <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
+      <img src="{{ event_details.img_url }}" class="card-img-top event-img" alt="{{ event_details.name }}">
+    </div><!-- End Google Maps -->
+
+    <div class="col-lg-6">
+      <h5 class="card-title text-primary fw-bold"> {{ event_details.event_name }}</h5>
+      <p class="card-text text-muted mb-2">Event Type : {{ event_details.category_name }}</p>
+      <p class="event-desc mb-3">
+        Event Description {{ event_details.description }}
+      </p>
+      <div class="stars mb-3 text-warning">
+        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+      </div>
+
+      <div class="mt-auto d-flex justify-content-between align-items-center">
+        <span class="price-tag fw-bold text-success">₹{{ event_details.price }}</span>
+        <div>
+          <label class="form-label fw-semibold mt-2">Quantity : {{ booking_details.quantity }}</label><br>
+          <label class="form-label fw-semibold mt-2">Total Price : ₹{{ booking_details.total_price }}</label><br>
+          <label class="form-label fw-semibold mt-2">Booking Status : {{ booking_details.status }}</label>
+      </div>
+    </div><!-- End Contact Form -->
+
+  </div>
+
+
+
+</div>
+<br>
+<script>
+function increaseQty() {
+    let qty = document.getElementById("qty");
+    qty.value = parseInt(qty.value) + 1;
+}
+function decreaseQty() {
+    let qty = document.getElementById("qty");
+    if (qty.value > 1) qty.value = parseInt(qty.value) - 1;
+}
+</script>
+{% endblock %}

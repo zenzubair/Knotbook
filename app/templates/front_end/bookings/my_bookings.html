@@ -1,0 +1,119 @@
+{% extends "/front_end/base.html" %}
+
+{% block content %}
+
+
+<br>
+<br>
+<div class="container">
+
+  <!-- Flash Messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+      {% for category, message in messages %}
+      <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+  {% endwith %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th class="text-center">Booking ID</th>
+        <th class="text-center">Event ID</th>
+        <th class="text-center">Event Name</th>
+        <th class="text-center">Description</th>
+        <th class="text-center">Event Type</th>
+
+        <th class="text-center">price</th>
+
+        <th class="text-center">Booking Status</th>
+        <th class="text-center">Options</th>
+      </tr>
+    </thead>
+    <tbody class="table-border-bottom-0">
+      {% for row in all_bookings %}
+      <tr class="{{ table_raw_colors[loop.index0 % table_raw_colors|length] }}">
+        <td><i class="fab fa-sketch fa-lg text-warning me-3"></i>
+          <strong>{{ row.booking_id }}</strong>
+        </td>
+        <td><i class="fab fa-sketch fa-lg text-warning me-3"></i>
+          <strong>{{ row.event_id }}</strong>
+        </td>
+        <td class="text-truncate" style="max-width: 200px;">{{ row.event_name }}</td>
+        <td class="text-truncate" style="max-width: 200px;"> {{ row.description }}</td>
+        <td class="text-truncate" style="max-width: 200px;">{{ row.category_name }}</td>
+
+        <td class="text-center"> {{ row.price }}</td>
+
+        <td class="text-center">
+          {% if row.status=="Booked" %}
+          <span class="text text-info me-1 ">Booked</span>
+
+          {% else %}
+          <span class="text text-danger me-1 ">Cancelled</span>
+          {% endif %}
+        </td>
+        <td style="min-width: 185px" class="text-center">
+          <!-- View -->
+          <form action="{{ url_for('events.view_event') }}" method="get" style="display:inline;">
+            <input type="hidden" name="event_id" value="{{ row.event_id }}">
+            <button type="submit" class="btn btn-sm btn-info">View</button>
+          </form>
+          <!-- Cancel booking -->
+
+
+          <form id="deleteForm{{ row.booking_id }}" action="{{ url_for('bookings.cancel_booking') }}" method="post"
+            style="display:inline;">
+            <input type="hidden" name="booking_id" value="{{ row.booking_id }}">
+            <button type="button" class="btn btn-sm btn-danger"
+              onclick="confirmDelete('{{ row.booking_id }}')">cancel Booking</button>
+          </form>
+
+          <!-- Custom popup -->
+          <div id="confirmBox" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;padding:22px;border-radius:10px;border-top:4px solid #dc3545;box-shadow:0 6px 20px rgba(0,0,0,0.35);font-family:'Segoe UI',sans-serif;font-size:15px;z-index:9999;text-align:center;min-width:300px;">
+              <p>Are you sure you want to Cancel this Booking ?</p>
+              <button class="btn btn-danger" onclick="submitDelete()">Yes</button>
+              <button class="btn btn-outline-secondary" onclick="closeBox()">Cancel</button>
+          </div>
+        
+        </td>
+      </tr>
+      {% endfor %}
+
+    </tbody>
+  </table>
+  <!-- /.pagination -->
+  <nav aria-label="User pagination">
+    <ul class="pagination justify-content-center">
+      <!-- Previous Button -->
+      <li class="page-item {% if page <= 1 %}disabled{% endif %}">
+        <a class="page-link" href="{{ url_for('bookings.my_bookings', page=page-1) if page > 1 else '#' }}">
+          Previous
+        </a>
+      </li>
+
+      <!-- Page Numbers -->
+      {% for p in range(1, total_pages + 1) %}
+      <li class="page-item {% if p == page %}active{% endif %}">
+        <a class="page-link" href="{{ url_for('bookings.my_bookings', page=p) }}">{{ p }}</a>
+      </li>
+      {% endfor %}
+
+      <!-- Next Button -->
+      <li class="page-item {% if page >= total_pages %}disabled{% endif %}">
+        <a class="page-link" href="{{ url_for('bookings.my_bookings', page=page+1) if page < total_pages else '#' }}">
+          Next
+        </a>
+      </li>
+    </ul>
+  </nav>
+</div>
+<br>
+{% endblock %}

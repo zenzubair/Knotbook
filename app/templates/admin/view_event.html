@@ -1,0 +1,134 @@
+{% extends 'admin/base.html' %}
+{% block content %}
+
+<div class="app-content mt-3">
+    <div class="container-fluid">
+        <div class="row justify-content-center">
+            <div class="col-md-12 col-sm-12 col-lg-6">
+                <!-- Flash Messages -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                <div class="row justify-content-center">
+                    <div class="col-lg-6">
+                        {% for category, message in messages %}
+                        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+                {% endwith %}
+                <div class="card card-success card-outline mb-4">
+                    <form action="{{ url_for('events.update_event') }}" method="POST" enctype="multipart/form-data">
+                        <div class="card-header">
+                            <div class="card-title">View Event</div>
+                        </div>
+                        {% if event_detail.img_url %}
+                        <div class="mt-2 text-center">
+                            <img src="{{ event_detail.img_url }}" alt="Current Image" class="img-thumbnail" style="max-height: 120px;">
+                            <p class="text-muted small mb-0">Current image</p>
+                        </div>
+                        {% endif %}
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <!-- Event id -->
+                                <div class="col-md-6">
+                                    <label for="event_id" class="form-label">Event ID</label>
+                                    <input type="text" class="form-control" id="event_id" name="event_id" value="{{ event_detail.event_id }}" readonly />
+                                </div>
+                                <!-- Event Name -->
+                                <div class="col-md-6">
+                                    <label for="event_name" class="form-label">Event Name</label>
+                                    <input type="text" class="form-control" id="event_name" name="event_name" value="{{ event_detail.event_name }}" readonly />
+                                </div>
+
+                                <!-- Event status -->
+                                <div class="col-md-6">
+                                    <label for="status" class="form-label">Event Status</label>
+                                    <select id="status" name="status" class="select2 form-select" readonly>
+                                        <option value="">Select</option>
+                                        <option value="active" {% if event_detail and event_detail['status']=="active"
+                                            %} selected {% endif %}>Active
+                                        </option>
+                                        <option value="not-active" {% if event_detail and
+                                            event_detail['status']=="not-active" %} selected {% endif %}>Not Active
+                                        </option>
+                                    </select>
+                                </div>
+                                
+                                <!-- Event Date -->
+                                <div class="col-md-6">
+                                    <label for="date" class="form-label">Event Date</label>
+                                    <input type="date" class="form-control bg-info text-dark" id="date" name="date"
+                                        value="{{ event_detail.date.strftime('%Y-%m-%d') if event_detail.date else '' }}"
+                                        readonly />
+                                </div>
+
+                                <!-- Venue -->
+                                <div class="col-md-12">
+                                    <label for="venue" class="form-label">Venue Name</label>
+                                    <input type="text" class="form-control" id="venue" name="venue"
+                                        value="{{ event_detail.venue }}" readonly />
+                                </div>
+
+                                <!-- Total Seats -->
+                                <div class="col-md-6">
+                                    <label for="total_seats" class="form-label">Total Seats</label>
+                                    <input type="number" class="form-control" id="total_seats" name="total_seats"
+                                        value="{{ event_detail.total_seats }}" readonly min="1" />
+                                </div>
+
+                                <!-- Available seats Seats -->
+                                <div class="col-md-6">
+                                    <label for="available_seats" class="form-label">Available Seats</label>
+                                    <input type="number" class="form-control" id="available_seats"
+                                        name="available_seats" value="{{ event_detail.available_seats }}" readonly />
+                                </div>
+
+                                <!-- Price -->
+                                <div class="col-md-6">
+                                    <label for="price" class="form-label">Price/Seat</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">₹</span>
+                                        <input type="number" class="form-control" id="price" name="price"
+                                            value="{{ event_detail.price }}" readonly min="0" />
+                                    </div>
+                                </div>
+
+                                <!-- Category -->
+                                <div class="col-md-6">
+                                    <label for="category_id" class="form-label">Event Category</label>
+                                    <select class="form-select" id="category_id" name="category_id" readonly>
+                                        <option value="">Select</option>
+                                        {% for row in all_category %}
+                                        {% if row.category_status == "active" %}
+                                        <option value="{{ row.category_id }}" {% if event_detail and
+                                            row.category_id==event_detail['category_id'] %} selected {% endif %}>{{
+                                            row.category_name }}</option>
+                                        {% endif %}
+                                        {% endfor %}
+                                    </select>
+                                </div>
+
+                                <!-- Description -->
+                                <div class="col-12">
+                                    <label for="description" class="form-label">Description</label>
+                                    <textarea class="form-control" id="description" name="description" rows="3" placeholder="Enter event details..." readonly>{{ event_detail.description }}</textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-footer text-end">
+                            <a href="{{ url_for('events.update_event', event_id=event_detail.event_id) }}"><button
+                                    type="button" class="btn btn-primary">Update Event</button></a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

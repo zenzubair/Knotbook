@@ -1,0 +1,165 @@
+{% extends "front_end/base.html" %}
+{% block content %}
+
+    <!-- Venue Section -->
+    <section id="venue" class="venue section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Event Venue<br></h2>
+        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+      </div><!-- End Section Title -->
+
+      <div class="container-fluid" data-aos="fade-up">
+
+        <div class="row g-0">
+          <div class="col-lg-6 venue-map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d12097.433213460943!2d-74.0062269!3d40.7101282!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xb89d1fe6bc499443!2sDowntown+Conference+Center!5e0!3m2!1smk!2sbg!4v1539943755621" frameborder="0" style="border:0" allowfullscreen=""></iframe>
+          </div>
+
+          <div class="col-lg-6 venue-info">
+            <div class="row justify-content-center">
+              <div class="col-11 col-lg-8 position-relative">
+                <h3>Downtown Conference Center, New York</h3>
+                <p>Iste nobis eum sapiente sunt enim dolores labore accusantium autem. Cumque beatae ipsam. Est quae sit qui voluptatem corporis velit. Qui maxime accusamus possimus. Consequatur sequi et ea suscipit enim nesciunt quia velit.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="container-fluid venue-gallery-container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row g-0">
+
+          <div class="col-lg-3 col-md-4">
+            <div class="venue-gallery">
+              <a href="{{ url_for('static', filename='front_end/img/venue-gallery/venue-gallery-1.jpg') }}" class="glightbox" data-gall="venue-gallery">
+                <img src="{{ url_for('static', filename='front_end/img/venue-gallery/venue-gallery-1.jpg') }}" alt="" class="img-fluid">
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-4">
+            <div class="venue-gallery">
+              <a href="{{ url_for('static', filename='front_end/img/venue-gallery/venue-gallery-2.jpg') }}" class="glightbox" data-gall="venue-gallery">
+                <img src="{{ url_for('static', filename='front_end/img/venue-gallery/venue-gallery-2.jpg') }}" alt="" class="img-fluid">
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-4">
+            <div class="venue-gallery">
+              <a href="{{ url_for('static', filename='front_end/img/venue-gallery/venue-gallery-3.jpg') }}" class="glightbox" data-gall="venue-gallery">
+                <img src="{{ url_for('static', filename='front_end/img/venue-gallery/venue-gallery-3.jpg') }}" alt="" class="img-fluid">
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-4">
+            <div class="venue-gallery">
+              <a href="{{ url_for('static', filename='front_end/img/venue-gallery/venue-gallery-4.jpg') }}" class="glightbox" data-gall="venue-gallery">
+                <img src="{{ url_for('static', filename='front_end/img/venue-gallery/venue-gallery-4.jpg') }}" alt="" class="img-fluid">
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-4">
+            <div class="venue-gallery">
+              <a href="{{ url_for('static', filename='front_end/img/venue-gallery/venue-gallery-5.jpg') }}" class="glightbox" data-gall="venue-gallery">
+                <img src="{{ url_for('static', filename='front_end/img/venue-gallery/venue-gallery-5.jpg') }}" alt="" class="img-fluid">
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-4">
+            <div class="venue-gallery">
+              <a href="{{ url_for('static', filename='front_end/img/venue-gallery/venue-gallery-6.jpg') }}" class="glightbox" data-gall="venue-gallery">
+                <img src="{{ url_for('static', filename='front_end/img/venue-gallery/venue-gallery-6.jpg') }}" alt="" class="img-fluid">
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-4">
+            <div class="venue-gallery">
+              <a href="{{ url_for('static', filename='front_end/img/venue-gallery/venue-gallery-7.jpg') }}" class="glightbox" data-gall="venue-gallery">
+                <img src="{{ url_for('static', filename='front_end/img/venue-gallery/venue-gallery-7.jpg') }}" alt="" class="img-fluid">
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-4">
+            <div class="venue-gallery">
+              <a href="{{ url_for('static', filename='front_end/img/venue-gallery/venue-gallery-8.jpg') }}" class="glightbox" data-gall="venue-gallery">
+                <img src="{{ url_for('static', filename='front_end/img/venue-gallery/venue-gallery-8.jpg') }}" alt="" class="img-fluid">
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section><!-- /Venue Section -->
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Gallery</h2>
+        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="swiper init-swiper">
+          <script type="application/json" class="swiper-config">
+            {
+              "loop": true,
+              "speed": 600,
+              "autoplay": {
+                "delay": 5000
+              },
+              "slidesPerView": "auto",
+              "centeredSlides": true,
+              "pagination": {
+                "el": ".swiper-pagination",
+                "type": "bullets",
+                "clickable": true
+              },
+              "breakpoints": {
+                "320": {
+                  "slidesPerView": 1,
+                  "spaceBetween": 0
+                },
+                "768": {
+                  "slidesPerView": 3,
+                  "spaceBetween": 20
+                },
+                "1200": {
+                  "slidesPerView": 5,
+                  "spaceBetween": 20
+                }
+              }
+            }
+          </script>
+          <div class="swiper-wrapper align-items-center">
+            <div class="swiper-slide"><a class="glightbox" data-gallery="images-gallery" href="{{ url_for('static',filename='front_end/img/event-gallery/event-gallery-1.jpg')}}"><img src="{{ url_for('static',filename='front_end/img/event-gallery/event-gallery-1.jpg')}}" class="img-fluid" alt=""></a></div>
+            <div class="swiper-slide"><a class="glightbox" data-gallery="images-gallery" href="{{ url_for('static', filename='front_end/img/event-gallery/event-gallery-2.jpg')}}"><img src="{{ url_for('static', filename='front_end/img/event-gallery/event-gallery-2.jpg')}}" class="img-fluid" alt=""></a></div>
+            <div class="swiper-slide"><a class="glightbox" data-gallery="images-gallery" href="{{ url_for('static', filename='front_end/img/event-gallery/event-gallery-3.jpg')}}"><img src="{{ url_for('static', filename='front_end/img/event-gallery/event-gallery-3.jpg')}}" class="img-fluid" alt=""></a></div>
+
+            <div class="swiper-slide"><a class="glightbox" data-gallery="images-gallery" href="{{ url_for('static', filename='front_end/img/event-gallery/event-gallery-4.jpg')}}"><img src="{{ url_for('static', filename='front_end/img/event-gallery/event-gallery-4.jpg')}}" class="img-fluid" alt=""></a></div>
+            <div class="swiper-slide"><a class="glightbox" data-gallery="images-gallery" href="{{ url_for('static', filename='front_end/img/event-gallery/event-gallery-5.jpg')}}"><img src="{{ url_for('static', filename='front_end/img/event-gallery/event-gallery-5.jpg')}}" class="img-fluid" alt=""></a></div>
+            <div class="swiper-slide"><a class="glightbox" data-gallery="images-gallery" href="{{ url_for('static', filename='front_end/img/event-gallery/event-gallery-6.jpg')}}"><img src="{{ url_for('static', filename='front_end/img/event-gallery/event-gallery-6.jpg')}}" class="img-fluid" alt=""></a></div>
+
+            <div class="swiper-slide"><a class="glightbox" data-gallery="images-gallery" href="{{ url_for('static', filename='front_end/img/event-gallery/event-gallery-7.jpg')}}"><img src="{{ url_for('static', filename='front_end/img/event-gallery/event-gallery-7.jpg')}}" class="img-fluid" alt=""></a></div>
+
+            <div class="swiper-slide"><a class="glightbox" data-gallery="images-gallery" href="{{ url_for('static', filename='front_end/img/event-gallery/event-gallery-8.jpg')}}"><img src="{{ url_for('static', filename='front_end/img/event-gallery/event-gallery-8.jpg')}}" class="img-fluid" alt=""></a></div>
+      
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+
+      </div>
+
+    </section><!-- /Gallery Section -->
+{% endblock %}

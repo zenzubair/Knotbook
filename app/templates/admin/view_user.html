@@ -1,0 +1,107 @@
+{% extends 'admin/base.html' %}
+{% block content %}
+
+<div class="app-content mt-3">
+  <div class="container-fluid">
+    <div class="row justify-content-center">
+      <div class="col-md-12 col-sm-12 col-lg-6">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="row justify-content-center">
+          <div class="col-lg-6">
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+              {{ message }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+        {% endwith %}
+        <div class="card card-success card-outline mb-4">
+
+          <div class="card-header">
+            <div class="card-title">View User</div>
+          </div>
+          {% if user.user_img_url %}
+          <div class="mt-2 text-center">
+            <img src="{{ user.user_img_url }}" alt="Current Image" class="img-thumbnail" style="max-height: 120px;">
+            <p class="text-muted small mb-0">Current image</p>
+          </div>
+          {% endif %}
+          <div class="card-body">
+            <div class="row g-3">
+
+              <!-- User ID -->
+              <div class="col-md-6">
+                <label for="user_id" class="form-label">User ID</label>
+                <input type="text" class="form-control" id="user_id" name="user_id" value="{{ user.user_id }}"
+                  readonly />
+              </div>
+
+              <!-- User Name -->
+              <div class="col-md-6">
+                <label for="username" class="form-label">User Name</label>
+                <input type="text" class="form-control" id="username" name="username" value="{{ user.username }}"
+                  disabled />
+              </div>
+
+              <!-- User Email -->
+              <div class="col-md-6">
+                <label for="email" class="form-label">User Email </label>
+                <input type="text" class="form-control" id="email" name="email" value="{{ user.email }}" disabled />
+              </div>
+
+              <!-- Phone -->
+              <div class="col-md-6">
+                <label for="price" class="form-label">Phone</label>
+                <div class="input-group">
+                  <span class="input-group-text">+91 </span>
+                  <input type="number" class="form-control" id="phone" name="phone" value="{{ user.phone }}" disabled />
+                </div>
+              </div>
+
+              <!-- Role -->
+              <div class="col-md-6">
+                <label for="role" class="form-label">Role</label>
+                <div class="input-group mb-3">
+                  <input type="text" class="form-control" id="role" name="role" value="{{ user.role }}" disabled />
+                </div>
+              </div>
+
+              <!-- User Status -->
+              <div class="col-md-6">
+                <label for="user_status" class="form-label">User Status</label>
+                <div class="input-group mb-3">
+                  <input type="text" class="form-control" id="user_status" name="user_status"
+                    value="{{ user.user_status }}" disabled />
+                </div>
+              </div>
+
+              <!-- Date Created -->
+              <div class="col-md-6">
+                <label for="created_at" class="form-label">Created At</label>
+                <div class="input-group mb-3">
+                  <input type="text" class="form-control" id="created_at" name="created_at"
+                    value="{{ user.created_at }}" disabled />
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <form action="{{ url_for('users.update_user') }}" method="GET" enctype="multipart/form-data">
+            <div class="card-footer text-end">
+              <input type="hidden" class="form-control" id="user_id" name="user_id" value="{{ user.user_id }}" />
+              <button type="submit" class="btn btn-primary">Update User </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

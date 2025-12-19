@@ -1,0 +1,202 @@
+Event Booking Website – Project Breakdown
+🔹 Core Features
+
+Homepage
+
+    List of upcoming events with image, date, venue, and short description.
+
+    “Book Now” button for each event.
+
+Event Details Page
+
+    Full details of the event (title, description, price, location, seats left).
+
+    Booking form (number of tickets, user details if not logged in).
+
+    User Registration & Login
+
+    Users can sign up/login.
+
+    Users can view their past bookings.
+
+Booking System
+
+    User selects number of tickets → booking gets stored in DB.
+
+    Update available seats (capacity decreases).
+
+    Prevent overbooking.
+
+Admin Panel
+
+    Admin can Add / Edit / Delete events.
+
+    Admin can view all bookings.
+
+    Admin can manage users (optional).
+
+🔹 Extra (Nice-to-Have) Features
+
+    QR Code Ticket (generate QR for each booking).
+
+    Email Confirmation (Flask-Mail to send booking details).
+
+    Payment Integration (Stripe / Razorpay / PayPal sandbox).
+
+    Search & Filter Events (by category, date, price, location).
+
+    Export Bookings (to CSV/Excel).
+
+🔹 Database Design (Example with SQLAlchemy)
+
+Tables:
+
+    Users
+
+      id, name, email, password (hashed), role (user/admin).
+
+    Events
+
+      id, title, description, date, location, price, capacity, image_url.
+
+    Bookings
+
+        id, user_id (FK), event_id (FK), tickets_booked, booking_date.
+
+🔹 Tech Stack
+
+    Backend: Flask, SQLAlchemy, Flask-Login, Flask-WTF
+
+    Database: SQLite (dev), PostgreSQL/MySQL (production)
+
+    Frontend: Bootstrap/Tailwind for styling
+
+    Admin Panel: Flask-Admin (optional, quick setup)
+
+    Deployment: Render / Railway / Heroku
+
+🔹 Step-by-Step Build Plan
+
+    Setup Project
+
+      Flask app, config, DB setup.
+
+    User System
+
+      Registration, login/logout with Flask-Login.
+
+       Hash passwords with Werkzeug.
+
+    Event Management
+
+      CRUD routes for events (only admins can manage).
+
+      Display upcoming events on homepage.
+
+    Booking System
+
+       Booking form → validate tickets available.
+
+       Deduct from event capacity.
+
+      Save booking to DB.
+
+    User Dashboard
+
+       Show user’s bookings.
+
+       Option to cancel booking (optional).
+
+    Admin Dashboard
+
+       List all bookings.
+
+    Manage events.
+
+      Extra Features
+
+      QR code ticket / email confirmation.
+
+      Payment integration.
+
+👉 This project is great because you can start small (basic CRUD + bookings) and then keep adding advanced features.
+It can look like a real-world system if you polish the frontend.
+
+
+event_booking/
+│
+├── app.py                  # Main entry point (runs the app)
+├── config.py               # Configuration (DB settings, secret keys)
+├── requirements.txt        # Python dependencies
+├── run.py                  # Alternative entry for gunicorn/wsgi
+│
+├── instance/
+│   └── event_booking.db    # (optional) for SQLite dev testing
+│
+├── app/
+│   ├── __init__.py         # Initialize Flask app & MySQL
+│   ├── models/             # Database models (OOP classes)
+│   │   ├── __init__.py
+│   │   ├── user.py
+│   │   ├── event.py
+│   │   ├── booking.py
+│   │   └── payment.py
+│   │
+│   ├── routes/             # Blueprints (controllers)
+│   │   ├── __init__.py
+│   │   ├── auth.py         # Login/Signup
+│   │   ├── events.py       # Event listing, details
+│   │   ├── bookings.py     # Book/Cancel events
+│   │   └── admin.py        # Admin dashboard
+│   │
+│   ├── templates/          # Jinja2 HTML templates
+│   │   ├── base.html
+│   │   ├── auth/
+│   │   │   ├── login.html
+│   │   │   ├── register.html
+│   │   ├── events/
+│   │   │   ├── list.html
+│   │   │   ├── detail.html
+│   │   ├── bookings/
+│   │   │   ├── my_bookings.html
+│   │   └── admin/
+│   │       ├── dashboard.html
+│   │       └── manage_events.html
+│   │
+│   ├── static/             # CSS, JS, Images
+│   │   ├── css/
+│   │   │   └── style.css
+│   │   ├── js/
+│   │   │   └── main.js
+│   │   └── images/
+│   │
+│   ├── forms/              # Flask-WTF forms
+│   │   ├── __init__.py
+│   │   ├── auth_forms.py
+│   │   ├── event_forms.py
+│   │   └── booking_forms.py
+│   │
+│   └── utils/              # Helper functions
+│       ├── __init__.py
+│       ├── decorators.py   # login_required, admin_required
+│       └── helpers.py
+│
+└── migrations/             # (if using Flask-Migrate / Alembic)
+
+-----------------------File Explanations----------------------------
+
+app.py → Starts the Flask app.
+
+config.py → Holds DB config, secret key, etc.
+
+models/ → OOP models (User, Event, Booking).
+
+routes/ → Blueprint controllers (auth, events, bookings, admin).
+
+forms/ → Flask-WTF forms (login, signup, event creation).
+
+templates/ → Jinja2 HTML pages (grouped by feature).
+
+static/ → CSS, JS, Images.
+
+utils/ → Helpers & decorators.

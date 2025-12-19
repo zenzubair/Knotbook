@@ -1,0 +1,116 @@
+{% extends 'admin/base.html' %}
+{% block content %}
+
+<div class="app-content mt-3">
+  <div class="container-fluid">
+    <div class="row justify-content-center">
+      <div class="col-md-12 col-sm-12 col-lg-6">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="row justify-content-center">
+          <div class="col-lg-6">
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+              {{ message }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+        {% endwith %}
+        <div class="card card-success card-outline mb-4">
+          <form action="{{ url_for('events.add_event') }}" method="POST" enctype="multipart/form-data">
+            <div class="card-header">
+              <div class="card-title">Add Event</div>
+            </div>
+
+            <div class="card-body">
+              <div class="row g-3">
+                <!-- Event Name -->
+                <div class="col-md-6">
+                  <label for="event_name" class="form-label">Event Name</label>
+                  <input type="text" class="form-control" id="event_name" name="event_name" required />
+                </div>
+
+                <!-- Event Date -->
+                <div class="col-md-6">
+                  <label for="event_date" class="form-label">Event Date</label>
+                  <input type="date" class="form-control bg-info text-dark" id="event_date" name="event_date"
+                    required />
+                </div>
+
+                <!-- Venue -->
+                <div class="col-md-6">
+                  <label for="venue" class="form-label">Venue Name</label>
+                  <input type="text" class="form-control" id="venue" name="venue" required />
+                </div>
+
+                <!-- Event status -->
+                <div class="col-md-6">
+                  <label for="status" class="form-label">Event Status</label>
+                    <select class="form-select" id="status" name="status" required>
+                    <option value="">Select</option>
+                    <option value="active">Active</option>
+                    <option value="not-active">Not Active</option>
+                  </select>
+                </div>
+                <!-- Total Seats -->
+                <div class="col-md-6">
+                  <label for="total_seats" class="form-label">Total Seats</label>
+                  <input type="number" class="form-control" id="total_seats" name="total_seats" required min="1" />
+                </div>
+
+                <!-- Upload Image -->
+                <div class="col-md-6">
+                  <label for="image" class="form-label">Upload Image</label>
+                  <div class="input-group mb-3">
+                    <input type="file" class="form-control" id="image" name="image"
+                      accept="image/png, image/jpeg, image/jpg" required />
+                    <label class="input-group-text" for="image">Upload</label>
+                  </div>
+                </div>
+
+                <!-- Price -->
+                <div class="col-md-6">
+                  <label for="price" class="form-label">Price/Seat</label>
+                  <div class="input-group">
+                    <span class="input-group-text">₹</span>
+                    <input type="number" class="form-control" id="price" name="price" required min="0" />
+                  </div>
+                </div>
+
+                <!-- Category -->
+                <div class="col-md-6">
+                  <label for="category_id" class="form-label">Event Category</label>
+                  <select class="form-select" id="category_id" name="category_id" required>
+                    <option value="">Select</option>
+                    {% for row in all_category %}
+                    {% if row.category_status == "active" %}
+                    <option value="{{ row.category_id }}">{{ row.category_name }}</option>
+                    {% endif %}
+                    {% endfor %}
+                  </select>
+                </div>
+
+                <!-- Description -->
+                <div class="col-12">
+                  <label for="description" class="form-label">Description</label>
+                  <textarea class="form-control" id="description" name="description" rows="3"
+                    placeholder="Enter event details..."></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-footer text-end">
+              <button type="submit" class="btn btn-success">Submit</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

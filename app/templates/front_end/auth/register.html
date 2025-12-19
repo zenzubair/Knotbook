@@ -1,0 +1,65 @@
+{% extends "front_end/base.html" %}
+{% block content %}
+<section id="register" class="contact section">
+    <div class="container section-title" data-aos="fade-up">
+        <h2>Create an Account </h2>
+    </div>
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        {% endwith %}
+        <div class="row justify-content-center gy-4 mt-1">
+            <div class="col-lg-6">
+                <form action="{{ url_for('auth.register')}}" method="post" class="email-form" data-aos="fade-up"
+                    data-aos-delay="400">
+                    <div class="row gy-4">
+
+                        <div class="col-md-6">
+                            <input type="text" name="username" class="form-control" placeholder="Your Name" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <input type="email" class="form-control" name="email" placeholder="Your Email" required>
+                        </div>
+
+                        <div class="col-md-12">
+                            <input type="tel" class="form-control" name="phone" placeholder="Mobile" required>
+                        </div>
+
+                        <div class="col-md-12">
+                            <input type="password" class="form-control" name="password" placeholder="Password" required>
+                        </div>
+
+                        <div class="col-md-12">
+                            <input type="password" class="form-control" name="re_password" placeholder="Re-Password" required>
+                        </div>
+
+                        <div class="col-md-12 text-center">
+                            <button type="submit">Create an account</button>
+                        </div>
+                        <div class="text-center mt-3">
+                            <span>
+                                I already have an account? <a href="{{ url_for('auth.login') }}"
+                                    style="color: #f82249; text-decoration: underline;">Login</a>
+                            </span>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

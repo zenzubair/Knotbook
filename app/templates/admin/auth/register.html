@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+
+{% include 'admin/header/header.html'%}
+
+<body class="register-page bg-body-secondary">
+    <div class="register-box">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+        <div class="register-logo">
+            <a href="#"><b>Create an Account</b></a>
+        </div>
+        <!-- /.register-logo -->
+        <div class="card">
+            <div class="card-body register-card-body">
+                <p class="register-box-msg">Register</p>
+                <form action="{{ url_for('auth.staff_register')}}" method="post">
+                    <div class="input-group mb-3">
+                        <input type="text" class="form-control" name="username" placeholder="Full Name" required />
+                        <div class="input-group-text"><span class="bi bi-person"></span></div>
+                    </div></br>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control" name="email" placeholder="Email" required />
+                        <div class="input-group-text"><span class="bi bi-envelope"></span></div>
+                    </div></br>
+                    <div class="input-group mb-3">
+                        <input type="tel" class="form-control" name="phone" placeholder="Mobile" required />
+                        <div class="input-group-text"><span class="bi bi-phone"></span></div>
+                    </div></br>
+                    <div class="input-group mb-3">
+                        <input type="password" class="form-control" name="password" placeholder="Password" required />
+                        <div class="input-group-text"><span class="bi bi-lock-fill"></span></div>
+                    </div></br>
+                    <div class="input-group mb-3">
+                        <input type="password" class="form-control" name="re_password" placeholder="Re-Password"
+                            required />
+                        <div class="input-group-text"><span class="bi bi-lock-fill"></span></div>
+                    </div></br>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-danger">Create an Account</button>
+                            </div>
+                        </div>
+                    </div></br>
+                </form>
+                <!-- /.social-auth-links -->
+                <p class="mb-0">
+                    I already have an account ?
+                    <a href="{{ url_for('auth.staff_login') }}" style="color: #ff3ca6; text-decoration: underline;">Login</a>
+                </p>
+            </div>
+            <!-- /.register-card-body -->
+        </div></br>
+        <div class="row">
+            <div class="col-12">
+                <a href="{{url_for('main.index')}}">
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary"><span class="bi bi-house me-2"></span>Back to Home</button>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+    <!-- /.register-box -->
+    <!--begin::Third Party Plugin(OverlayScrollbars)-->
+    <script src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.11.0/browser/overlayscrollbars.browser.es6.min.js"
+        crossorigin="anonymous"></script>
+    <!--end::Third Party Plugin(OverlayScrollbars)--><!--begin::Required Plugin(popperjs for Bootstrap 5)-->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        crossorigin="anonymous"></script>
+    <!--end::Required Plugin(popperjs for Bootstrap 5)--><!--begin::Required Plugin(Bootstrap 5)-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.min.js"
+        crossorigin="anonymous"></script>
+</body>
+<!--end::Body-->
+
+</html>

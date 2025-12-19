@@ -1,0 +1,56 @@
+{% extends 'admin/base.html' %}
+{% block content %}
+
+<div class="app-content mt-3">
+    <div class="container-fluid">
+        <div class="row justify-content-center">
+            <div class="col-md-12 col-sm-12 col-lg-6">
+                <!-- Flash Messages -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                <div class="row justify-content-center">
+                    <div class="col-lg-6">
+                        {% for category, message in messages %}
+                        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+                {% endwith %}
+                <!--end::Container-->
+                <div class="card card-success card-outline mb-4">
+                    <form action="{{ url_for('categories.update_category')}}" method="post">
+                        <div class="card-header">
+                            <div class="card-title">Update Category</div>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-body">
+               
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="validationCustom01" class="form-label">Category ID</label>
+                                        <input type="text" class="form-control" id="validationCustom01" name="category_id" value="{{ category_detail.category_id }}" readonly/>
+                                    </div>
+                                  <div class="col-md-6">
+                                        <label for="validationCustom01" class="form-label">Category name</label>
+                                        <input type="text" class="form-control" id="validationCustom01" name="category_name" value="{{ category_detail.category_name }}" required />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-primary">Update Category</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
